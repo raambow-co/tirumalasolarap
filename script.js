@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // AP domestic tariff: ~₹7.8/unit. 1 kW generates ~125 units/month (~₹975-₹1000 bill offset)
       let calcKW = (monthlyBill / 1000);
       calcKW = Math.round(calcKW * 2) / 2;
-      finalKW = Math.max(1, Math.min(15, calcKW));
+      finalKW = Math.max(1, Math.min(30, calcKW));
 
       // Keep capacity slider in sync
       capacitySlider.value = finalKW;
