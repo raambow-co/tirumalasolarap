@@ -995,5 +995,117 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileCardAutoScroller('.solutions-grid', '.solution-card', 4200);
   initMobileCardAutoScroller('.subsidy-slabs-container', '.subsidy-slab-card', 3500);
 
+
+  // =========================================================================
+  // 9. BROCHURE DOWNLOAD LEAD-GATE MODAL (Requires Name, Phone & Email)
+  // =========================================================================
+  const brochureModal = document.getElementById('brochureModal');
+  const brochureModalClose = document.getElementById('brochureModalClose');
+  const brochureModalTitle = document.getElementById('brochureModalTitle');
+  const brochureModalSubtitle = document.getElementById('brochureModalSubtitle');
+  const brochureLeadForm = document.getElementById('brochureLeadForm');
+  const brochureModalError = document.getElementById('brochureModalError');
+  const brochureNameInput = document.getElementById('brochureName');
+  const brochurePhoneInput = document.getElementById('brochurePhone');
+  const brochureEmailInput = document.getElementById('brochureEmail');
+  const brochureDownloadButtons = document.querySelectorAll('.btn-brochure-download');
+
+  let selectedBrochureUrl = '';
+  let selectedBrochureName = 'Solar Brochure';
+
+  function openBrochureModal(url, title) {
+    if (!brochureModal) return;
+    selectedBrochureUrl = url;
+    selectedBrochureName = title || 'Solar Brochure';
+    if (brochureModalTitle) brochureModalTitle.textContent = `Download ${selectedBrochureName}`;
+    if (brochureModalSubtitle) {
+      brochureModalSubtitle.textContent = 'Enter your name, mobile number, and email ID to open the brochure.';
+    }
+    if (brochureModalError) {
+      brochureModalError.textContent = '';
+      brochureModalError.classList.remove('visible');
+    }
+    brochureModal.classList.add('open');
+    brochureModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => brochureNameInput?.focus(), 80);
+  }
+
+  function closeBrochureModal() {
+    if (!brochureModal) return;
+    brochureModal.classList.remove('open');
+    brochureModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  brochureDownloadButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const url = btn.getAttribute('data-brochure');
+      const title = btn.getAttribute('data-brochure-title');
+      if (url) openBrochureModal(url, title);
+    });
+  });
+
+  brochureModalClose?.addEventListener('click', closeBrochureModal);
+
+  brochureModal?.addEventListener('click', (e) => {
+    if (e.target === brochureModal) closeBrochureModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && brochureModal?.classList.contains('open')) {
+      closeBrochureModal();
+    }
+  });
+
+  brochureLeadForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = brochureNameInput?.value.trim() || '';
+    const phoneDigits = (brochurePhoneInput?.value.trim() || '').replace(/\D/g, '');
+    const email = brochureEmailInput?.value.trim() || '';
+
+    const showErr = (msg) => {
+      if (brochureModalError) {
+        brochureModalError.textContent = msg;
+        brochureModalError.classList.add('visible');
+      }
+    };
+
+    if (name.length < 2) {
+      showErr('Please enter your full name.');
+      brochureNameInput?.focus();
+      return;
+    }
+
+    if (!/^[0-9]{10}$/.test(phoneDigits)) {
+      showErr('Please enter a valid 10-digit mobile number.');
+      brochurePhoneInput?.focus();
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showErr('Please enter a valid email address.');
+      brochureEmailInput?.focus();
+      return;
+    }
+
+    if (brochureModalError) {
+      brochureModalError.textContent = '';
+      brochureModalError.classList.remove('visible');
+    }
+
+    const urlToOpen = selectedBrochureUrl;
+    const titleOpened = selectedBrochureName;
+
+    closeBrochureModal();
+    brochureLeadForm.reset();
+
+    if (urlToOpen) {
+      window.open(urlToOpen, '_blank', 'noopener,noreferrer');
+    }
+
+    showToast(`Thank you, ${name}! Opening ${titleOpened}...`);
+  });
+
 });
 

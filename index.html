@@ -945,6 +945,62 @@
 
 
   <!-- =========================================================================
+       BROCHURE DOWNLOAD SECTION (Gated by Name, Phone & Email Popup)
+       ========================================================================= -->
+  <section id="brochure" class="brochure-section">
+    <div class="container">
+      <div class="brochure-banner">
+        <div class="brochure-banner-left">
+          <div class="section-badge badge-dark">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Official Solar Catalogs
+          </div>
+          <h2 class="brochure-title">Download Our Rooftop Solar Brochures</h2>
+          <p class="brochure-desc">
+            Get complete system pricing, PM Surya Ghar subsidy breakdown, Tier-1 panel specifications, and warranty details in our official PDF guides.
+          </p>
+          <div class="brochure-highlights">
+            <span>✓ PM Surya Ghar Subsidy Slabs</span>
+            <span>✓ Panel &amp; Inverter Specs</span>
+            <span>✓ 25-Year Warranty Details</span>
+          </div>
+        </div>
+
+        <div class="brochure-cards-grid">
+          <div class="brochure-card">
+            <div class="brochure-card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+            </div>
+            <div class="brochure-card-body">
+              <h3>Residential Solar Brochure</h3>
+              <p>Home rooftop systems, ₹78,000 subsidy guide &amp; savings overview.</p>
+            </div>
+            <button type="button" class="btn btn-orange btn-brochure-download" data-brochure="brochures/tirumala-solar-brochure-1.pdf" data-brochure-title="Residential Solar Brochure">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download Brochure
+            </button>
+          </div>
+
+          <div class="brochure-card">
+            <div class="brochure-card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+            </div>
+            <div class="brochure-card-body">
+              <h3>Technical &amp; Product Brochure</h3>
+              <p>Tier-1 module datasheets, elevated structures &amp; commercial specs.</p>
+            </div>
+            <button type="button" class="btn btn-orange btn-brochure-download" data-brochure="brochures/tirumala-solar-brochure-2.pdf" data-brochure-title="Technical & Product Brochure">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download Brochure
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================================
        ENQUIRY FORM SECTION (Andhra Pradesh Districts & Direct WhatsApp)
        ========================================================================= -->
   <section id="enquiry" class="enquiry-section">
@@ -1248,6 +1304,7 @@
             <li class="footer-link-item"><a href="#calculator">Solar Savings Tool</a></li>
             <li class="footer-link-item"><a href="#projects">Installed Projects Gallery</a></li>
             <li class="footer-link-item"><a href="#faqs">Frequently Asked Questions</a></li>
+            <li class="footer-link-item"><a href="#brochure">Download Solar Brochures</a></li>
           </ul>
         </div>
 
@@ -1327,6 +1384,42 @@
   <button class="floating-top-btn" id="floatingTopBtn" aria-label="Back to Top">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
+
+  <!-- Brochure Download Lead-Gate Popup Modal -->
+  <div class="brochure-modal-backdrop" id="brochureModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="brochureModalTitle">
+    <div class="brochure-modal-dialog">
+      <button type="button" class="brochure-modal-close" id="brochureModalClose" aria-label="Close popup">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="brochure-modal-header">
+        <div class="brochure-modal-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </div>
+        <h3 id="brochureModalTitle">Download Solar Brochure</h3>
+        <p id="brochureModalSubtitle">Enter your details below to unlock &amp; open the brochure PDF.</p>
+      </div>
+
+      <form id="brochureLeadForm" novalidate>
+        <div class="form-group">
+          <label for="brochureName" class="form-label">Full Name *</label>
+          <input type="text" id="brochureName" class="form-input" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+          <label for="brochurePhone" class="form-label">Mobile Number *</label>
+          <input type="tel" id="brochurePhone" class="form-input" placeholder="10-digit mobile number" required maxlength="10" inputmode="numeric">
+        </div>
+        <div class="form-group">
+          <label for="brochureEmail" class="form-label">Email ID *</label>
+          <input type="email" id="brochureEmail" class="form-input" placeholder="e.g. name@example.com" required>
+        </div>
+        <div class="brochure-modal-error" id="brochureModalError" role="alert"></div>
+        <button type="submit" class="btn btn-orange brochure-modal-submit">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Submit &amp; Open Brochure
+        </button>
+      </form>
+    </div>
+  </div>
 
   <!-- Toast Notification Modal -->
   <div class="toast-notice" id="toastNotice">
