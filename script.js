@@ -843,7 +843,7 @@ document.addEventListener('DOMContentLoaded', () => {
       `*Notes:* ${encodeURIComponent(notes)}%0A%0A` +
       `_Requested via Tirumala Solar Andhra Website_`;
 
-    const waUrl = `https://wa.me/916301768198?text=${message}`;
+    const waUrl = `https://wa.me/919000786688?text=${message}`;
     window.open(waUrl, '_blank');
   });
 
