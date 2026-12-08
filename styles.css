@@ -860,13 +860,15 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .brand-partner-badge {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background: #f8fafc;
+  justify-content: center;
+  background: #ffffff;
   border: 1px solid #e2e8f0;
-  padding: 6px 14px;
-  border-radius: var(--radius-full);
+  padding: 8px 18px;
+  min-height: 46px;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
   transition: var(--transition);
 }
 
@@ -874,7 +876,15 @@ h1, h2, h3, h4, h5, h6 {
   border-color: var(--primary);
   background: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(10, 77, 162, 0.08);
+  box-shadow: 0 6px 16px rgba(10, 77, 162, 0.1);
+}
+
+.brand-partner-logo {
+  height: 28px;
+  width: auto;
+  max-width: 125px;
+  object-fit: contain;
+  display: block;
 }
 
 .badge-icon {
@@ -3563,7 +3573,12 @@ h1, h2, h3, h4, h5, h6 {
   }
   .brand-partner-badge {
     justify-content: center;
-    padding: 6px 8px;
+    padding: 8px 12px;
+    min-height: 48px;
+  }
+  .brand-partner-logo {
+    height: 26px;
+    max-width: 115px;
   }
   .form-btn-row {
     flex-direction: column;
